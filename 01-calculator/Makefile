@@ -24,5 +24,5 @@ build/unit_tests: tests/unit/test_calculator.cpp src/calculator.cpp include/calc
 	mkdir -p build/
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) tests/unit/test_calculator.cpp src/calculator.cpp -o $@
 
-test_e2e:
+test_e2e: build/calculator
 	python -m unittest discover -s tests/e2e -v
