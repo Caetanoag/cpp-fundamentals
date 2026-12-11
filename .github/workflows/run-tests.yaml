@@ -12,14 +12,29 @@ on:
 permissions:
     contents: read
 jobs:
+    discover-projects:
+        name: 'Discover All Projects'
+        runs-on: ubuntu-latest
+        outputs:
+            project-list: ${{steps.step1.outputs.projects}}
+        steps:
+            - name: checkout
+              uses: actions/checkout@v4
+            - id: step1
+              run: echo "projects=$(find . -maxdepth 2 -type f -name Makefile -printf '%h\n' | jq -R | jq -sc)" >> "$GITHUB_OUTPUT"
     run-tests:
+        
         name: 'Test Runner ${{matrix.dir}}'
         strategy:
             fail-fast: false
             matrix:
                 dir: ['00-template', '01-calculator']
         runs-on: ubuntu-latest
+        needs: discover-projects
         steps: 
+            - env:
+                PROJECT_LIST: ${{needs.discover-projects.outputs.project-list}}
+              run: echo "$PROJECT_LIST"
             - name: Checkout Caetanoag Cpp Fundamentals
               uses: actions/checkout@v4
             - name: Install Dependencies
