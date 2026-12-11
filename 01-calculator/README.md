@@ -3,7 +3,7 @@ A command-line calculator developed as the first mini project in my C++ learning
 
 The primary objective is to develop a solid foundation in C++ for future applications in robotics, scientific computing, and systems programming.
 
-![CLI Calculator demonstration](assets/screenshot.png)
+![CLI Calculator demonstration](assets/freeze.png)
 
 ## Running the application
 

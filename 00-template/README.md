@@ -4,7 +4,7 @@ A simple command-line application that generates personalized greetings based on
 
 This project focuses on string manipulation, iterators, lambda expressions, standard library algorithms, character classification, and automated input validation testing.
 
-![Hello World CLI demonstration](assets/screenshot.png)
+![Hello World CLI demonstration](assets/freeze.png)
 
 ## Running the application
 
