@@ -1,0 +1,25 @@
+# Build artifacts
+build/
+*.o
+*.out
+*.a
+*.so
+
+# Compilation databases
+compile_commands.json
+
+# LLVM cache
+.cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Debugging
+*.core
+core
+
+# Editor
+.vscode/
