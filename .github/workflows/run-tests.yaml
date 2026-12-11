@@ -13,11 +13,12 @@ permissions:
     contents: read
 jobs:
     run-tests:
-        name: 'Test Runner'
+        name: 'Test Runner ${{matrix.dir}}'
+        strategy:
+            fail-fast: false
+            matrix:
+                dir: ['00-template', '01-calculator']
         runs-on: ubuntu-latest
-        defaults:
-            run:
-                working-directory: ./01-calculator
         steps: 
             - name: Checkout Caetanoag Cpp Fundamentals
               uses: actions/checkout@v4
@@ -25,10 +26,13 @@ jobs:
               run: |
                 sudo apt-get update
                 sudo apt-get install -y clang build-essential python3
-            - name: Compile calculator
+            - name: Compile ${{matrix.dir}}
+              working-directory: ${{matrix.dir}}
               run: make compile
             - name: Run Unit tests
               run: make test
+              working-directory: ${{matrix.dir}}
             - name: Run e2e tests
               run: make test_e2e
+              working-directory: ${{matrix.dir}}
              
