@@ -31,10 +31,7 @@ jobs:
                 dir: ${{ fromJSON(needs.discover-projects.outputs.project-list) }}
         runs-on: ubuntu-latest
         needs: discover-projects
-        steps: 
-            - env:
-                PROJECT_LIST: ${{needs.discover-projects.outputs.project-list}}
-              run: echo "$PROJECT_LIST"
+        steps:
             - name: Checkout Caetanoag Cpp Fundamentals
               uses: actions/checkout@v4
             - name: Install Dependencies
