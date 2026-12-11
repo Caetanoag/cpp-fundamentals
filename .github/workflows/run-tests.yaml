@@ -28,7 +28,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                dir: ['00-template', '01-calculator']
+                dir: ${{ fromJSON(needs.discover-projects.outputs.project-list) }}
         runs-on: ubuntu-latest
         needs: discover-projects
         steps: 
