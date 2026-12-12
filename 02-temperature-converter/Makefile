@@ -1,6 +1,6 @@
 CXX = clang++
 
-CXXFLAGS = -std=c++20 -Wall -Wextra -Wpedantic
+CXXFLAGS = -std=c++20 -Wall -Wextra -Wpedantic -lncursesw
 CPPFLAGS = -Iinclude
 
 .PHONY: compile clean run test test_e2e
