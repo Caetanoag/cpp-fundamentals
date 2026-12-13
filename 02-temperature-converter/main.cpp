@@ -1,18 +1,31 @@
 #include <algorithm>
 #include <array>
-
+#include <clocale>
 #include <cstdlib>
 #include <ncurses.h>
+#include <string_view>
+constexpr std::string_view banner = R"(
+  ####   ####  #   # #   # ##### ####  ##### ##### ####
+ #      #    # ##  # #   # #     #   #   #   #     #   #
+ #      #    # # # # #   # ####  ####    #   ####  ####
+ #      #    # #  ## #   # #     #  #    #   #     #  #
+  ####   ####  #   #  ###  ##### #   #   #   ##### #   #
+)";
 
-#define UP_ARROW 259
-#define DOWN_ARROW 258
-#define RIGHT_ARROW 261
-#define LEFT_ARROW 260
-#define ENTER 10
+constexpr int cdistance = 30;
+constexpr uint banner_height = 5;
+constexpr uint banner_margin = 3;
 
-const char* get_symbol(int selected, int who_ami) {
-    if (selected == who_ami)
-        return "> ";
+std::string_view mark_selected(uint selected, uint whoami) {
+    if (selected == whoami) {
+        return "[x]";
+    }
+    return "[ ]";
+}
+std::string_view mark_hovered(uint hovered, uint whoami) {
+    if (hovered == whoami) {
+        return "-->";
+    }
     return "";
 }
 int main() {
@@ -21,32 +34,55 @@ int main() {
     noecho();
     keypad(stdscr, true);
     curs_set(0);
-    int ch;
-    int selected = 0;
-    int active_selection = -1;
-    std::array<const char*, 3> selection_messages = {
-        "[Kelvin Selected]\n", "[Fahrenheit Selected]\n", "[Celsius Selected]\n"};
+    setlocale(LC_ALL, "");
+    int ch = 0;
+    uint hovered = 0;
+    uint selected_first = -1;
+    uint selected_second = -1;
+    uint column = 0;
+    constexpr std::array<std::string_view, 3> options = {"Kelvin", "Fahrenheit", "Celsius"};
+
     while ((ch = getch()) != 'q') {
-        if (ch == UP_ARROW)
-            selected--;
-        if (ch == DOWN_ARROW)
-            selected++;
-        selected = std::min(2, std::max(0, selected));
         clear();
-
-        printw("%sKelvin\n", get_symbol(selected, 0));
-        printw("%sFahrenheit\n", get_symbol(selected, 1));
-        printw("%sCelsius\n", get_symbol(selected, 2));
-
-        if (ch == ENTER) {
-            active_selection = selected;
+        addstr(banner.data());
+        if (options.empty()) {
+            printw("No options.\n");
+            continue;
         }
-        if (active_selection >= 0) {
-            printw("%s", selection_messages.at(active_selection));
+        if (ch == KEY_DOWN)
+            hovered++;
+        else if (ch == KEY_UP)
+            hovered--;
+        hovered = std::clamp(hovered, 0u, (uint)options.size() - 1u);
+        if (ch == 10 || ch == KEY_ENTER) {
+            if (hovered != selected_first && hovered != selected_second) {
+                if (column == 0) {
+                    selected_first = hovered;
+                } else {
+                    selected_second = hovered;
+                }
+            }
         }
-
-        refresh();
+        if (ch == KEY_RIGHT) {
+            column = 1;
+        }
+        if (ch == KEY_LEFT) {
+            column = 0;
+        }
+        for (uint i = 0; i < options.size(); ++i) {
+            mvprintw((int)i + banner_height + banner_margin, 0 + column * cdistance, "%s",
+                     mark_hovered(hovered, i).data());
+            mvprintw((int)i + banner_height + banner_margin, 3 + cdistance, "%s",
+                     mark_selected(selected_second, i).data());
+            mvprintw((int)i + banner_height + banner_margin, 7 + cdistance, "%.*s",
+                     (int)options[i].size(), options[i].data());
+            mvprintw((int)i + banner_height + banner_margin, 3, "%s",
+                     mark_selected(selected_first, i).data());
+            mvprintw((int)i + banner_height + banner_margin, 7, "%.*s", (int)options[i].size(),
+                     options[i].data());
+        }
     }
+
     endwin();
 
     return EXIT_SUCCESS;
