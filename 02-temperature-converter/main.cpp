@@ -83,8 +83,10 @@ int main() {
             mvprintw((int)i + banner_height + banner_margin, 7, "%.*s", (int)options[i].size(),
                      options[i].data());
         }
-        mvprintw(options.size() + banner_height + banner_margin + 2, 0, "%s",
-                 "Press 'q' to exit. Arrows to navigate\nBackspace to select");
+        mvprintw(options.size() + banner_height + banner_margin + 2, 3, "%s",
+                 "Press 'q' to exit. Arrows to navigate");
+        mvprintw(options.size() + banner_height + banner_margin + 3, 3, "%s",
+                 "Backspace to select");
     } while ((ch = getch()) != 'q');
 
     endwin();
