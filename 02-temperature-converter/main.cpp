@@ -30,44 +30,49 @@ std::string_view mark_hovered(uint hovered, uint whoami) {
     }
     return "";
 }
-void render_menu(int ch, uint* hovered, uint* selected_first, uint* selected_second, uint* column) {
-
+void process_input(int ch, uint& hovered, uint& column, uint& selected_first,
+                   uint& selected_second) {
     if (ch == KEY_DOWN)
-        (*hovered)++;
+        (hovered)++;
     else if (ch == KEY_UP)
-        (*hovered)--;
-    *hovered = std::clamp((*hovered), 0u, (uint)options.size() - 1u);
+        (hovered)--;
+    hovered = std::clamp((hovered), 0u, (uint)options.size() - 1u);
     if (ch == KEY_BACKSPACE) {
-        if (*hovered != *selected_first && *hovered != *selected_second) {
-            if (*column == 0) {
-                *selected_first = *hovered;
+        if (hovered != selected_first && hovered != selected_second) {
+            if (column == 0) {
+                selected_first = hovered;
             } else {
-                *selected_second = *hovered;
+                selected_second = hovered;
             }
         }
     }
     if (ch == KEY_RIGHT) {
-        *column = 1;
+        column = 1;
     }
     if (ch == KEY_LEFT) {
-        *column = 0;
+        column = 0;
     }
+}
+void render_menu(uint hovered, uint selected_first, uint selected_second, uint column) {
+
     mvprintw(banner_height + banner_margin - 2, 3, "%s", "Convert from");
     mvprintw(banner_height + banner_margin - 2, 3 + cdistance, "%s", "Convert To");
     for (uint i = 0; i < options.size(); ++i) {
-        mvprintw((int)i + banner_height + banner_margin, 0 + (*column) * cdistance, "%s",
-                 mark_hovered(*hovered, i).data());
+        mvprintw((int)i + banner_height + banner_margin, 0 + (column)*cdistance, "%s",
+                 mark_hovered(hovered, i).data());
         mvprintw((int)i + banner_height + banner_margin, 3 + cdistance, "%s",
-                 mark_selected(*selected_second, i).data());
+                 mark_selected(selected_second, i).data());
         mvprintw((int)i + banner_height + banner_margin, 7 + cdistance, "%.*s",
                  (int)options[i].size(), options[i].data());
         mvprintw((int)i + banner_height + banner_margin, 3, "%s",
-                 mark_selected(*selected_first, i).data());
+                 mark_selected(selected_first, i).data());
         mvprintw((int)i + banner_height + banner_margin, 7, "%.*s", (int)options[i].size(),
                  options[i].data());
     }
     mvprintw(options.size() + banner_height + banner_margin + 2, 3, "%s",
              "Press 'q' to exit. Arrows to navigate");
+    mvprintw(options.size() + banner_height + banner_margin + 3, 3, "%s",
+             "Use backspace to select");
 }
 int main() {
     setlocale(LC_ALL, "");
@@ -84,17 +89,17 @@ int main() {
     uint column = 0;
     uint state = 0; // 0 = menu, 1 = typing;
 
-    do {
+    while (true) {
         clear();
         addstr(banner.data());
-        if (options.empty()) {
-            printw("No options.\n");
-            continue;
-        }
-        render_menu(ch, &hovered, &selected_first, &selected_second, &column);
-        mvprintw(options.size() + banner_height + banner_margin + 3, 3, "%s",
-                 "Use backspace to select");
-    } while ((ch = getch()) != 'q');
+        render_menu(hovered, selected_first, selected_second, column);
+        refresh();
+
+        ch = getch();
+        if (ch == 'q')
+            break;
+        process_input(ch, hovered, column, selected_first, selected_second);
+    }
 
     endwin();
 
