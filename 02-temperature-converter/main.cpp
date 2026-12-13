@@ -38,7 +38,7 @@ void process_input(int ch, uint& hovered, uint& column, uint& selected_first,
     else if (ch == KEY_UP)
         (hovered)--;
     hovered = std::clamp((hovered), 0u, (uint)options.size() - 1u);
-    if (ch == KEY_BACKSPACE) {
+    if (ch == ' ') {
         if (hovered != selected_first && hovered != selected_second) {
             if (column == 0) {
                 selected_first = hovered;
@@ -78,8 +78,7 @@ void render_menu(uint hovered, uint selected_first, uint selected_second, uint c
         mvprintw(input_y, 3, "Number: (press 'i' to input)");
     mvprintw(options.size() + banner_height + banner_margin + 2, 3, "%s",
              "Press 'q' to exit. Arrows to navigate");
-    mvprintw(options.size() + banner_height + banner_margin + 3, 3, "%s",
-             "Use backspace to select");
+    mvprintw(options.size() + banner_height + banner_margin + 3, 3, "%s", "Use space to select");
 }
 int main() {
     setlocale(LC_ALL, "");
