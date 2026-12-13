@@ -1,10 +1,9 @@
 #include <algorithm>
 #include <array>
-#include <cmath>
-#include <cstddef>
+
 #include <cstdlib>
 #include <ncurses.h>
-#include <string>
+
 #define UP_ARROW 259
 #define DOWN_ARROW 258
 #define RIGHT_ARROW 261
