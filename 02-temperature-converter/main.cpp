@@ -42,7 +42,7 @@ int main() {
     uint column = 0;
     constexpr std::array<std::string_view, 3> options = {"Kelvin", "Fahrenheit", "Celsius"};
 
-    while ((ch = getch()) != 'q') {
+    do {
         clear();
         addstr(banner.data());
         if (options.empty()) {
@@ -54,7 +54,7 @@ int main() {
         else if (ch == KEY_UP)
             hovered--;
         hovered = std::clamp(hovered, 0u, (uint)options.size() - 1u);
-        if (ch == 10 || ch == KEY_ENTER) {
+        if (ch == KEY_BACKSPACE) {
             if (hovered != selected_first && hovered != selected_second) {
                 if (column == 0) {
                     selected_first = hovered;
@@ -83,7 +83,9 @@ int main() {
             mvprintw((int)i + banner_height + banner_margin, 7, "%.*s", (int)options[i].size(),
                      options[i].data());
         }
-    }
+        mvprintw(options.size() + banner_height + banner_margin + 2, 0, "%s",
+                 "Press 'q' to exit. Arrows to navigate\nBackspace to select");
+    } while ((ch = getch()) != 'q');
 
     endwin();
 
