@@ -116,7 +116,7 @@ int main() {
                 typing = false;
             else if (selected_first == (uint)-1 || selected_second == (uint)-1)
                 typing = false;
-            else if (ch >= '0' && ch <= '9')
+            else if (ch >= '0' && ch <= '9' && input.size() < 32)
                 input.push_back(ch);
             else if (ch == KEY_BACKSPACE && !input.empty())
                 input.pop_back();
