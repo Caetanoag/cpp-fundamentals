@@ -107,6 +107,7 @@ int main() {
         if (ch == 'i') {
             typing = true;
             input.clear();
+            continue;
         }
 
         if (typing) {
