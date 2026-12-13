@@ -128,7 +128,7 @@ int main() {
     // ===== FAHRENHEIT =====
     test_status f_to_c_test = test_fahrenheit_to_celsius(from_fahrenheit);
     total_tests += f_to_c_test.total;
-    test_status f_to_k_test = test_fahrenheit_to_kelvin(from_fahrenheit, true);
+    test_status f_to_k_test = test_fahrenheit_to_kelvin(from_fahrenheit);
     total_tests += f_to_k_test.total;
     std::cout << std::format("All Tests passing ({}/{})", total_tests, total_tests);
     return EXIT_SUCCESS;
