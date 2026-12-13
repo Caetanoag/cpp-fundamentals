@@ -14,7 +14,7 @@ constexpr std::string_view banner = R"(
 
 constexpr int cdistance = 30;
 constexpr uint banner_height = 5;
-constexpr uint banner_margin = 3;
+constexpr uint banner_margin = 4;
 
 std::string_view mark_selected(uint selected, uint whoami) {
     if (selected == whoami) {
@@ -69,6 +69,8 @@ int main() {
         if (ch == KEY_LEFT) {
             column = 0;
         }
+        mvprintw(banner_height + banner_margin - 2, 3, "%s", "Convert from");
+        mvprintw(banner_height + banner_margin - 2, 3 + cdistance, "%s", "Convert To");
         for (uint i = 0; i < options.size(); ++i) {
             mvprintw((int)i + banner_height + banner_margin, 0 + column * cdistance, "%s",
                      mark_hovered(hovered, i).data());
