@@ -6,7 +6,7 @@ Unlike the first project, which follows a sequential execution model, this appli
 
 The primary objective is to explore Terminal User Interfaces (TUIs), modern C++ features, generic programming, and state-driven application architecture.
 
-<!-- Application demonstration here -->
+![TUI Conversion demonstration](assets/freeze.png)
 
 ## Features
 
