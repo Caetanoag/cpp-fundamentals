@@ -111,6 +111,7 @@ void render_menu(uint hovered, uint selected_first, uint selected_second, uint c
     }
     mvprintw(result_y + 2, 3, "%s", "Press 'q' to exit. Arrows to navigate");
     mvprintw(result_y + 3, 3, "%s", "Use space to select");
+    mvprintw(result_y + 4, 3, "%s", "Press 'i' to enter number");
 }
 std::optional<double> convert(uint selected_first, uint selected_second, double from_nb) {
     // idx : 0 = kel, 1 = cel, 2 = fah
